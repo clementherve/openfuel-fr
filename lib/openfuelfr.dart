@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:openfuelfr/openfuelfr.dart';
 
 import 'package:openfuelfr/src/service/get-gas-station-prices.service.dart';
+import 'package:openfuelfr/src/utils/default_dio.dart';
 
 export 'package:maps_toolkit/maps_toolkit.dart' show LatLng;
 
@@ -26,7 +27,9 @@ class OpenFuelService {
   final SearchGasStationService _searchGasStationService = SearchGasStationService();
   final PriceStatisticsService _priceStatisticsService = PriceStatisticsService();
 
-  OpenFuelService({Dio? dio}) : _dio = dio ?? Dio() {
+  /// The default client also trusts the root of the price feed's certificate,
+  /// which Android lacks before version 15. A custom [dio] is used as is.
+  OpenFuelService({Dio? dio}) : _dio = dio ?? createDefaultDio() {
     _getGasStationNamesService = GetGasStationNamesService(_dio);
     _getGasStationPricesService = GetGasStationPricesService(_getGasStationNamesService, _dio);
   }

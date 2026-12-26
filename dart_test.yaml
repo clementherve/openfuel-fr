@@ -1,6 +1,7 @@
 # The default run stays offline; the live-feed tests are opt-in:
 #   dart test test/network
 paths:
+  - test/default_dio_test.dart
   - test/parsing_test.dart
   - test/search_test.dart
 
